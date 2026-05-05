@@ -1,0 +1,11 @@
+{
+  "name": "@slipless/governance",
+  "version": "0.1.0",
+  "description": "On-chain governance for Slipless: token, governor, timelock. OZ Governor with Slipless-specific quorum and proposal-threshold logic.",
+  "license": "MIT",
+  "author": "Slipless Labs",
+  "homepage": "https://slipless.xyz",
+  "repository": { "type": "git", "url": "git+https://github.com/slipless-dex/governance.git" },
+  "files": ["src", "foundry.toml", "remappings.txt", "README.md", "LICENSE"],
+  "scripts": { "build": "forge build", "test": "forge test -vv" }
+}
