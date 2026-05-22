@@ -6,15 +6,6 @@ import {ERC20Permit} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20P
 import {ERC20Votes} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Votes.sol";
 import {Nonces} from "@openzeppelin/contracts/utils/Nonces.sol";
 
-/**
- * @title SlipplessToken (SLIP)
- * @notice Governance + fee-discount token for the Slipless protocol.
- *         Inherits ERC20Votes for snapshot-based voting (used by SlipplessGovernor)
- *         and ERC20Permit for gas-free approvals.
- *
- *         Initial supply minted to the timelock, which controls subsequent
- *         emissions via on-chain proposals.
- */
 contract SlipplessToken is ERC20, ERC20Permit, ERC20Votes {
     constructor(address treasury, uint256 initialSupply)
         ERC20("Slipless", "SLIP")
@@ -23,7 +14,6 @@ contract SlipplessToken is ERC20, ERC20Permit, ERC20Votes {
         _mint(treasury, initialSupply);
     }
 
-    // OZ overload disambiguation.
     function _update(address from, address to, uint256 value) internal override(ERC20, ERC20Votes) {
         super._update(from, to, value);
     }

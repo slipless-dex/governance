@@ -10,13 +10,6 @@ import {GovernorTimelockControl} from "@openzeppelin/contracts/governance/extens
 import {IVotes} from "@openzeppelin/contracts/governance/utils/IVotes.sol";
 import {TimelockController} from "@openzeppelin/contracts/governance/TimelockController.sol";
 
-/**
- * @title SlipplessGovernor
- * @notice OpenZeppelin Governor with Slipless-tuned defaults:
- *         - 4% quorum (typical for early-stage DAOs)
- *         - 2-day voting delay, 5-day voting period
- *         - 100k SLIP proposal threshold (0.1% of initial supply)
- */
 contract SlipplessGovernor is
     Governor,
     GovernorSettings,
@@ -32,8 +25,6 @@ contract SlipplessGovernor is
         GovernorVotesQuorumFraction(4)
         GovernorTimelockControl(timelock_)
     {}
-
-    // OZ overload disambiguation. Required because of multiple inheritance.
 
     function votingDelay() public view override(Governor, GovernorSettings) returns (uint256) {
         return super.votingDelay();
